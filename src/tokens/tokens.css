@@ -1,0 +1,91 @@
+/**
+ * Design tokens — the single source of truth for the visual language.
+ *
+ * Layer 1: primitives  (raw palette / scale — the "what")
+ * Layer 2: semantic     (role-based aliases — the "why", themeable)
+ *
+ * Components must only consume semantic tokens (--ds-color-bg, --ds-color-accent…),
+ * never raw primitives. That indirection is what makes theming a one-file change.
+ */
+
+:root {
+  /* ---- Layer 1: primitives ---------------------------------------- */
+
+  /* Palette */
+  --ds-blue-500: #2563eb;
+  --ds-blue-600: #1d4ed8;
+  --ds-blue-700: #1e40af;
+  --ds-gray-0: #ffffff;
+  --ds-gray-50: #f8fafc;
+  --ds-gray-100: #f1f5f9;
+  --ds-gray-200: #e2e8f0;
+  --ds-gray-400: #94a3b8;
+  --ds-gray-600: #475569;
+  --ds-gray-800: #1e293b;
+  --ds-gray-900: #0f172a;
+  --ds-red-500: #dc2626;
+  --ds-green-500: #16a34a;
+
+  /* Typography scale */
+  --ds-font-family-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --ds-font-family-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo,
+    Consolas, monospace;
+  --ds-font-size-xs: 0.75rem;
+  --ds-font-size-sm: 0.875rem;
+  --ds-font-size-md: 1rem;
+  --ds-font-size-lg: 1.125rem;
+  --ds-font-size-xl: 1.5rem;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-bold: 700;
+  --ds-line-height-tight: 1.25;
+  --ds-line-height-normal: 1.5;
+
+  /* Spacing scale (4px base) */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.5rem;
+  --ds-space-6: 2rem;
+
+  /* Radii */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-full: 9999px;
+
+  /* Elevation */
+  --ds-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --ds-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
+
+  /* Motion */
+  --ds-duration-fast: 120ms;
+  --ds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layer 2: semantic (light theme = default) ------------------ */
+  --ds-color-bg: var(--ds-gray-0);
+  --ds-color-surface: var(--ds-gray-50);
+  --ds-color-border: var(--ds-gray-200);
+  --ds-color-text: var(--ds-gray-900);
+  --ds-color-text-muted: var(--ds-gray-600);
+  --ds-color-accent: var(--ds-blue-600);
+  --ds-color-accent-hover: var(--ds-blue-700);
+  --ds-color-on-accent: var(--ds-gray-0);
+  --ds-color-danger: var(--ds-red-500);
+  --ds-color-success: var(--ds-green-500);
+  --ds-color-focus-ring: var(--ds-blue-500);
+}
+
+/* Dark theme: re-map semantic tokens only. Set <html data-theme="dark">. */
+[data-theme="dark"] {
+  --ds-color-bg: var(--ds-gray-900);
+  --ds-color-surface: var(--ds-gray-800);
+  --ds-color-border: var(--ds-gray-600);
+  --ds-color-text: var(--ds-gray-50);
+  --ds-color-text-muted: var(--ds-gray-400);
+  --ds-color-accent: var(--ds-blue-500);
+  --ds-color-accent-hover: var(--ds-blue-600);
+  --ds-color-on-accent: var(--ds-gray-0);
+}
