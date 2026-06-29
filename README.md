@@ -2,6 +2,9 @@
 
 A React + TypeScript component library built on design tokens.
 
+> 🎨 **New here / non-technical?** Read [`BRAND.md`](./BRAND.md) — a plain-language
+> brand guide (colours, fonts, logo, spacing) for a modern, minimalist personal brand.
+
 ## Architecture
 
 The system is organized in layers — each layer only depends on the one below it:

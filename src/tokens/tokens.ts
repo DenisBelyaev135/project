@@ -15,6 +15,8 @@ export const semanticTokens = {
   "color-accent": "var(--ds-color-accent)",
   "color-accent-hover": "var(--ds-color-accent-hover)",
   "color-on-accent": "var(--ds-color-on-accent)",
+  "color-highlight": "var(--ds-color-highlight)",
+  "color-highlight-hover": "var(--ds-color-highlight-hover)",
   "color-danger": "var(--ds-color-danger)",
   "color-success": "var(--ds-color-success)",
   "color-focus-ring": "var(--ds-color-focus-ring)",
